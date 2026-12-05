@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snabba Cash: explainable AI for student budgeting · Gabriele Leonelli</title>
+  <meta name="description" content="A course project comparing three ways to explain AI budgeting advice to students: LIME, a plain LLM and chain-of-thought prompting.">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/share/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="canonical" href="https://leonelligabriele-ops.github.io/projects/snabba-cash/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriele Leonelli">
+  <meta property="og:title" content="Snabba Cash: explainable AI for student budgeting">
+  <meta property="og:description" content="The same budgeting advice explained three ways, with LIME, a plain LLM and chain-of-thought prompting, and tested with five students.">
+  <meta property="og:url" content="https://leonelligabriele-ops.github.io/projects/snabba-cash/">
+  <meta property="og:image" content="https://leonelligabriele-ops.github.io/projects/snabba-cash/smart-detection.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../../assets/site.css?v=10">
+</head>
+<body>
+  <main>
+    <a class="back" href="../../#projects">← Gabriele Leonelli</a>
+
+    <h1>Snabba Cash</h1>
+    <p class="tagline">Explainable AI for student budgeting</p>
+
+    <dl class="facts">
+      <dt>Question</dt><dd>How do students perceive and trust different kinds of explanations for AI budgeting advice?</dd>
+      <dt>Context</dt><dd>Course project, Prototyping Interaction, Umeå University, autumn 2025</dd>
+      <dt>Team</dt><dd>Gabriele Leonelli, Anastasiia Shcherbyna, Frida Wilhelmsson and Wei-Lin Hsiao</dd>
+      <dt>Methods</dt><dd>Explainable AI (LIME), prompt engineering (Gemini, chain-of-thought), high-fidelity prototyping with Figma Make, think-aloud tests, interviews, thematic analysis</dd>
+    </dl>
+
+    <h2>What I learned</h2>
+    <ul class="learned">
+      <li><b>Transparency is not the same as clarity.</b> The most “transparent” explanation, from LIME, was full of percentages, and students found it intimidating. One put it simply: “My brain doesn’t work like 10%.” They wanted a reason they could follow and a concrete step to take.</li>
+      <li><b>The prompt shapes the explanation.</b> We explained the same advice with LIME, with a plain prompt to Gemini, and with a chain-of-thought prompt. The structure of the reasoning changed how believable and human it felt, not only the facts in it.</li>
+      <li><b>Trust is borrowed from the provider.</b> Students said their trust would be settled before they even opened the app, by who makes it. That lowers the barrier, but it is also a risk: people may stop questioning the AI’s advice.</li>
+      <li><b>Useful AI looks forward.</b> Summaries of past spending were dismissed (“I know I bought guitar strings”). Forecasts and plans for a goal were valued. Speculative advice also carries more risk, so this is a tension to design for, not a simple rule.</li>
+      <li><b>Prototyping with AI is fast, and polish has a cost.</b> Figma Make let us build a realistic prototype quickly. Because it looked finished, it may have invited less radical feedback. Next time I would test rougher versions earlier.</li>
+    </ul>
+
+    <h2>The journey</h2>
+    <ol class="journey">
+      <li>
+        <h3>Starting point</h3>
+        <p>Most budgeting apps only track what you spent. We imagined an assistant that gives advice and explains every suggestion, and asked which kind of explanation students actually understand and trust.</p>
+      </li>
+      <li>
+        <h3>Realistic data, safely</h3>
+        <p>Instead of real bank data, we used a synthetic year of transactions for a student in Umeå. Gemini turned it into a budget for the next month, spotted a hobby in the spending and suggested how to save for a summer trip.</p>
+      </li>
+      <li>
+        <h3>Three ways to explain</h3>
+        <p>Each suggestion was then explained three ways. Here is how each one explained the proposed budget (shortened):</p>
+        <div class="compare">
+          <blockquote><cite>LIME (feature attribution)</cite>“Your visits to ICA Supermarket Ålidhem make up the largest part (15.4%, 23,430 kr), followed by Willys Umeå (9.1%, 13,840 kr) …”</blockquote>
+          <blockquote><cite>Plain LLM (Gemini)</cite>“We cleaned your transaction data, used your latest fixed bills (like rent at 4250 SEK), and averaged the rest of your spending over about 12 months.”</blockquote>
+          <blockquote><cite>Chain-of-thought prompt (Gemini)</cite>“Step 1: Data parsing … Step 2: Categorizing and averaging … Step 3: Proposed budget. Adding these monthly averages gives about 10,952 SEK per month.”</blockquote>
+        </div>
+      </li>
+      <li>
+        <h3>A prototype that feels real</h3>
+        <p>We built a high-fidelity prototype with Figma Make around three moments: a proposed budget that explains how it was made, a “smart detection” of a spending pattern with a reason and an offer to help, and a savings goal with a reality check and concrete strategies.</p>
+        <figure>
+          <img src="budget.webp" width="808" height="764" alt="The budget screen: income 17,069 kr, planned spending 13,655 kr, a 'My approach' explanation of how the budget was built, and cards for rent, groceries and transport" loading="lazy" style="max-width:520px">
+          <figcaption>The proposed budget, with the AI’s explanation of its approach.</figcaption>
+        </figure>
+        <figure>
+          <img src="smart-detection.webp" width="1000" height="546" alt="An 'AI Smart Detection' pop-up explaining that entertainment spending on guitar strings went up, and asking 'Would you like me to help you get more out of your music hobby?'" loading="lazy">
+          <figcaption>Smart detection: the reason comes first, then an offer to help.</figcaption>
+        </figure>
+        <figure>
+          <img src="goal.webp" width="1200" height="576" alt="A savings goal for a summer trip with a progress bar, and a 'Reality check' box showing a gap caused by food delivery spending" loading="lazy">
+          <figcaption>A savings goal with a reality check.</figcaption>
+        </figure>
+        <figure>
+          <img src="pattern.webp" width="1100" height="681" alt="A pattern recognition view showing that most food delivery orders happen on Thursdays after 19:00, followed by a Thursday strategy with tips such as a freezer hack and Sunday meal prep" loading="lazy">
+          <figcaption>A pattern in the spending, turned into concrete steps.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>Testing with five students</h3>
+        <p>Each student played a student saving for a summer trip and thought aloud through four tasks, from onboarding to goal tracking. At the end they compared the three explanations side by side: which felt most human, and which part they would not trust. We split the transcripts between us, coded them, and then agreed on four themes together.</p>
+      </li>
+      <li>
+        <h3>What we found</h3>
+        <p>Students wanted concrete, future-oriented reasoning rather than numbers and summaries of the past. They managed money mostly by feel, so reassurance that a goal was “doable” counted for more than calculations. And their trust depended on who provides the app more than on the explanations themselves.</p>
+      </li>
+    </ol>
+
+    <h2>Looking back</h2>
+    <p>Five participants from one university is a small, narrow group, and the explanations were generated in advance rather than live. Still, the project changed how I think about explainable AI: for everyday users, a good explanation is less a window into the model and more a reason that a person can act on.</p>
+
+    <p class="next-proj">Next: <a href="../physiopal/">PhysioPal: feedback for knee rehabilitation at home →</a></p>
+
+    <footer>Gabriele Leonelli · <a href="mailto:gabriele.leonelli@umu.se">gabriele.leonelli@umu.se</a> · <a href="../../cv.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a></footer>
+  </main>
+
+  <script src="../../assets/theme.js?v=1" defer></script>
+</body>
+</html>

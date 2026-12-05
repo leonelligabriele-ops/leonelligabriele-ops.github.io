@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysioPal: feedback for knee rehabilitation at home · Gabriele Leonelli</title>
+  <meta name="description" content="A course project on how an AI system should give corrective feedback during knee (ACL) rehabilitation at home, explored through user enactment.">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/share/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="canonical" href="https://leonelligabriele-ops.github.io/projects/physiopal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriele Leonelli">
+  <meta property="og:title" content="PhysioPal: feedback for knee rehabilitation at home">
+  <meta property="og:description" content="How should an AI correct your exercises when no physiotherapist is in the room? A user enactment study with vibration, colour and sound.">
+  <meta property="og:url" content="https://leonelligabriele-ops.github.io/projects/physiopal/">
+  <meta property="og:image" content="https://leonelligabriele-ops.github.io/projects/physiopal/overlay-sketch.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../../assets/site.css?v=10">
+</head>
+<body>
+  <main>
+    <a class="back" href="../../#projects">← Gabriele Leonelli</a>
+
+    <h1>PhysioPal</h1>
+    <p class="tagline">Multimodal feedback for knee rehabilitation at home</p>
+
+    <dl class="facts">
+      <dt>Question</dt><dd>How should an AI system give corrective feedback during knee (ACL) exercises at home, when no physiotherapist is in the room?</dd>
+      <dt>Context</dt><dd>Course project, Interaction Design and Emergent Technologies, Umeå University, spring 2026</dd>
+      <dt>Team</dt><dd>Gabriele Leonelli, Linnéa Sjöström and Jesper Olofsson</dd>
+      <dt>Methods</dt><dd>Low-fidelity prototyping, user enactment, semi-structured interviews, expert interview (U-Motion Lab)</dd>
+    </dl>
+
+    <h2>What I learned</h2>
+    <ul class="learned">
+      <li><b>You can test a future system with simple props.</b> The AI, the sensors and the 3D camera do not exist yet. A phone against the knee and a coloured light in front of the screen were enough to get honest reactions and a real conversation about trust.</li>
+      <li><b>Feedback has a language.</b> The rhythm of a vibration carries meaning: long pulses felt like “done”, short fast ones felt like an alarm. Each channel needs a role: vibration for ongoing correction, colour for focus, sound only for urgent stops.</li>
+      <li><b>Explanations matter most when the system corrects you.</b> Corrections without a reason felt arbitrary and frustrating. Encouragement did not need a reason, it just needed to be there. This made explainable AI concrete for me in a health setting.</li>
+      <li><b>AI should extend the professional, not replace them.</b> Both participants said they would trust the system far more if a physiotherapist prescribed it and checked the results.</li>
+      <li><b>A provocative test needs a clear frame.</b> We gave little context and only corrective feedback on purpose. It provoked strong reactions, but also confusion that made some answers harder to interpret.</li>
+    </ul>
+
+    <h2>The journey</h2>
+    <ol class="journey">
+      <li>
+        <h3>Starting point</h3>
+        <p>Researchers at the U-Motion Lab at Umeå University use motion capture and machine learning to study recovery after ACL injury. We asked what happens when this kind of technology moves from the lab into a patient’s living room, and an AI rather than a physiotherapist gives the feedback.</p>
+      </li>
+      <li>
+        <h3>Two concepts</h3>
+        <p>After brainstorming we sketched two concepts. <i>The Journal</i> lets the patient send exercise videos that the AI and the physiotherapist check. <i>Overlay + feedback</i> shows the patient’s body as a 3D avatar and corrects the movement in real time.</p>
+        <figure>
+          <img src="journal-sketch.webp" width="678" height="401" alt="Low-fidelity wireframes of The Journal: a home page, and a chat where the patient sends a video and the AI and physiotherapist check it" loading="lazy">
+          <figcaption>First version of <i>The Journal</i>.</figcaption>
+        </figure>
+        <figure>
+          <img src="overlay-sketch.webp" width="960" height="683" alt="Low-fidelity screen of the overlay: a skeleton figure doing a squat, with sliders for accuracy, balance, knee, knee flexion and range of motion, and an exercise score of 85" loading="lazy">
+          <figcaption>First version of <i>Overlay + feedback</i>.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>Narrowing down</h3>
+        <p>We chose the overlay and narrowed the question to one moment: how the correction itself should reach the patient. Then we refined the overlay into a version we could test.</p>
+        <figure>
+          <img src="overlay-iterations.webp" width="540" height="700" alt="Two later versions of the overlay: a grey wireframe, and a final version with a 3D skeleton, the instruction 'Try to keep your feet steady', knee alignment 83 degrees and load symmetry 52 and 48 percent" loading="lazy" style="max-width:420px">
+          <figcaption>Later versions of the overlay, ending with the one we tested.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>Staging the future</h3>
+        <p>Two physically active people who had been through ACL rehabilitation did exercises such as squats in front of a 3D avatar. We gave feedback by hand: vibration from a phone against the knee, red or green light on the screen, and sound alerts. To provoke reactions, the feedback was only corrective and came at random. Semi-structured interviews followed. We also interviewed two researchers at the U-Motion Lab about how realistic the technology is.</p>
+        <figure>
+          <img src="enactment-props.webp" width="1200" height="522" alt="Three photos of the test set-up: a phone held against a knee to give vibration, and a green and a red light held in front of a laptop that shows the avatar" loading="lazy">
+          <figcaption>The props: a phone for vibration, and coloured lights for the visual cues.</figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3>What we found</h3>
+        <p>Vibration worked best: both participants reacted to it fastest and most confidently. Colour helped them focus, but one found the full-body overlay distracting and wanted only the knee highlighted. Sound split them: annoying for one, a clear stop signal for the other. Both missed encouragement, and both wanted a physiotherapist behind the system.</p>
+      </li>
+    </ol>
+
+    <h2>Looking back</h2>
+    <p>Two participants and short sessions are enough to raise design questions, not to answer them. Next time I would explain what the system measures, run longer or repeated sessions, and test with more people, including people who are not athletes and may trust an AI differently.</p>
+
+    <p class="next-proj">Next: <a href="../snabba-cash/">Snabba Cash: explainable AI for student budgeting →</a></p>
+
+    <footer>Gabriele Leonelli · <a href="mailto:gabriele.leonelli@umu.se">gabriele.leonelli@umu.se</a> · <a href="../../cv.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a></footer>
+  </main>
+
+  <script src="../../assets/theme.js?v=1" defer></script>
+</body>
+</html>
