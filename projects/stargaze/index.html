@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stargaze: finding films by mood · Gabriele Leonelli</title>
+  <meta name="description" content="A film search where you type a title, a director or a feeling and get a constellation of related films. Try the demo, which runs in your browser.">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/share/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="canonical" href="https://leonelligabriele-ops.github.io/projects/stargaze/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriele Leonelli">
+  <meta property="og:title" content="Stargaze: finding films by mood">
+  <meta property="og:description" content="Type a title, a director or a feeling and explore a constellation of related films. The demo runs in your browser.">
+  <meta property="og:url" content="https://leonelligabriele-ops.github.io/projects/stargaze/">
+  <meta property="og:image" content="https://leonelligabriele-ops.github.io/projects/stargaze/cover.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="A constellation of films related to Spirited Away">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../../assets/site.css?v=9">
+</head>
+<body>
+  <main class="wide">
+    <a class="back" href="../../">← Gabriele Leonelli</a>
+
+    <h1>Stargaze: finding films by mood</h1>
+    <p class="tagline">Type a title, a director or a feeling, and explore a constellation of related films</p>
+
+    <dl class="facts">
+      <dt>Question</dt><dd>How can a search show how films relate to each other, so people explore instead of scrolling a list?</dd>
+      <dt>Context</dt><dd>Personal project, June 2026</dd>
+      <dt>Methods</dt><dd>Semantic search with sentence embeddings, fuzzy matching, diversity-aware ranking, graph visualisation</dd>
+      <dt>Built with</dt><dd>Python (FastAPI), React, BGE-small embeddings, Supabase · data from TMDB</dd>
+      <dt>Code</dt><dd><a href="https://github.com/leonelligabriele-ops/Stargaze" target="_blank" rel="noopener">github.com/leonelligabriele-ops/Stargaze<span class="sr-only"> (opens in a new tab)</span></a></dd>
+    </dl>
+
+    <h2 id="try">Try the demo</h2>
+    <p>Search for a film, a person or a mood. Click a star to see why it is there, right-click it to grow a new constellation from it, and open <b>View details</b> to find where to watch the film.</p>
+    <p>Some searches to start with: <i>Spirited Away</i>, <i>Christopher Nolan</i>, <i>lonely astronaut stuck on mars</i>, or no text at all and the filters Genre · Horror and Year · 1980s.</p>
+    <p><a class="button" href="app/" data-demo="app/" data-demo-title="Stargaze: film search demo (runs in your browser)">Open the demo →</a></p>
+    <p class="note">The demo runs fully in your browser, with no account and no server. It loads about 10 MB of film data. The first search by mood also downloads a small language model (about 35 MB), which your browser keeps for next time. Searches by title or name do not need it.</p>
+
+    <figure>
+      <img src="shot-mood.webp" srcset="shot-mood-700.webp 700w, shot-mood.webp 1400w" sizes="(max-width: 960px) calc(100vw - 32px), 928px" width="1400" height="860" alt="Stargaze showing a constellation of about fifty films for the search 'lonely astronaut stuck on mars', with lines between related films" loading="lazy">
+      <figcaption>A search by mood: “lonely astronaut stuck on mars”. Each star is a film; lines join films that are close in meaning.</figcaption>
+    </figure>
+
+    <h2>What it is</h2>
+    <p>Most film searches return a list. Stargaze returns a small map. The film that best fits the search sits in the middle, and about fifty related films gather around it. Films that are alike cluster together, so you can see the different directions a search could take and follow the one that interests you.</p>
+    <p>Each star comes with a short reason, for example “Also directed by Quentin Tarantino, revisiting nonlinear timeline” or “Features Michael Caine, who also stars in Interstellar.” The full app also has accounts, ratings, saved collections and friends.</p>
+
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Understanding the search.</b> A title or a name is matched with fuzzy matching, so “interstelar” still finds Interstellar. Anything else is treated as a description and turned into a vector by a small language model (BGE-small). Every film has a vector built from its genres, country, director, keywords and plot.</li>
+      <li><b>Choosing fifty films.</b> Taking the fifty nearest films gave the same few “hub” films in almost every search, and long runs of near-duplicates. So hub films are slightly demoted, and the selection balances relevance with variety (maximal marginal relevance). A little randomness makes each search a bit different.</li>
+      <li><b>Drawing the constellation.</b> Two films are linked when each is among the other’s closest neighbours. A maximum spanning tree then joins everything into one connected map.</li>
+      <li><b>Explaining each star.</b> A reason is written from the strongest concrete link to the centre film: the same director, shared actors, shared themes, or the same country and era.</li>
+    </ol>
+
+    <figure>
+      <img src="shot-watch.webp" width="560" height="460" alt="The film page for Spirited Away, with a short description and a Where to watch box linking to JustWatch for Sweden" loading="lazy" style="max-width:560px;width:100%;height:auto">
+      <figcaption>From a star to a film page. In the demo, “Where to watch” links to a JustWatch search for the chosen country.</figcaption>
+    </figure>
+
+    <h2>What I learned</h2>
+    <p><b>Nearest is not the same as useful.</b> Pure similarity made every search look alike. Exploring needs variety, so the ranking has to trade a little relevance for range.</p>
+    <p><b>Explanations need concrete signals.</b> TMDB gives most films mood tags such as “excited” or “tense”, so they match almost anything. The reasons became worth reading only when they named shared people, themes or places instead.</p>
+    <p><b>Moving the work to the browser.</b> For this demo I moved the search into the browser. The film vectors are stored in 8 bits and the model is compressed. The results stay close to the server version: for test searches, 17 of the top 20 films were the same.</p>
+
+    <h2>Looking back</h2>
+    <p>Stargaze has not been tested with users yet, so I do not know whether a map helps people choose a film more than a list does. Searches by mood depend on TMDB’s English plot summaries and keywords, so very specific moods can give loose results. The next step would be a small study comparing the constellation with a ranked list for the same searches.</p>
+
+    <h2>About the demo</h2>
+    <p>The demo uses 15,000 of the 43,500 films in the full app. Accounts, ratings, friends, trailers and live streaming availability need a server and are switched off. Film data and posters come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB<span class="sr-only"> (opens in a new tab)</span></a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming links go to <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+
+    <h2>My role</h2>
+    <ul>
+      <li>Designed and built Stargaze on my own: the data pipeline, the search and ranking, the backend and the interface.</li>
+      <li>Ported the search to run in the browser for this portfolio demo.</li>
+    </ul>
+
+    <p class="next-proj">Next project: <a href="../biosketch/">BioSketch: designing with AI and biodata →</a></p>
+
+    <footer>Gabriele Leonelli · <a href="mailto:gabriele.leonelli@umu.se">gabriele.leonelli@umu.se</a> · <a href="../../cv.pdf" target="_blank" rel="noopener">CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a></footer>
+  </main>
+
+  <script src="../../assets/demo-modal.js?v=2" defer></script>
+  <script src="../../assets/theme.js?v=1" defer></script>
+</body>
+</html>
