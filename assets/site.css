@@ -68,6 +68,8 @@ body {
 }
 main { max-width: 760px; margin: 0 auto; padding: 56px 16px 0; }
 main.wide { max-width: 960px; }
+/* Wide pages give room to pictures and demos; text keeps the same line length as other pages. */
+main.wide > :is(p:not(.next-proj), ul, ol, dl) { max-width: 728px; }
 h1, h2, h3 { font-family: var(--f-body); font-weight: 500; line-height: 1.2; margin: 0; }
 h1 { font-size: 2.6rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.65rem; font-style: italic; font-weight: 400; margin: 72px 0 20px; }
