@@ -41,6 +41,7 @@
   }
 
   function show(key, push) {
+    var focused = document.activeElement;
     if (push) trail.push(current);
     current = key;
     var s = SCREENS[key];
@@ -64,6 +65,11 @@
     document.getElementById('text').innerHTML = s.text;
     document.getElementById('prev').disabled = trail.length === 0;
     document.getElementById('next').textContent = s.end ? 'Start again' : (s.cta ? s.cta + ' →' : 'Next');
+    // Keyboard users keep their place: if the focused hotspot was replaced, or Back became
+    // disabled, move focus to the new screen's first hotspot or to the main button.
+    if (focused && focused !== document.body && (!focused.isConnected || focused.disabled)) {
+      (stage.querySelector('.hotspot') || document.getElementById('next')).focus();
+    }
   }
 
   function forward() {

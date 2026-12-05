@@ -32,6 +32,19 @@
     if (opener) opener.focus();
   });
   closeBtn.addEventListener('click', close);
+  // Escape pressed inside a demo also closes the pop-up, unless the demo used the
+  // key itself (to close its own menu or panel) or the visitor is typing.
+  frame.addEventListener('load', function () {
+    try {
+      frame.contentWindow.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        // Decide after the demo's own handlers have run.
+        setTimeout(function () { if (!e.defaultPrevented && dialog.open) close(); }, 0);
+      });
+    } catch (err) { /* a demo on another origin keeps the default behaviour */ }
+  });
   // A click on the dark area around the pop-up closes it.
   dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
 
